@@ -17,13 +17,10 @@ jobs:
         run: |
           docker build -t local-maps .
 
-      - name: Install zimtools
-        run: |
-          wget -qO- https://download.openzim.org/release/zim-tools/zim-tools_linux-x86_64.tar.gz | tar xvz
-          mv zim-tools_linux-x86_64-*/zim* /usr/local/bin/
+      
 
       - name: Run scraper
-        run: docker run -v $PWD/output:/output local-maps maps2zim --area monaco --geonames-region MC --name maps_en_test --title "Maps Test" --description "Test ZIM for maps" --file-name "tests_en_maps" --default-view=43.74,7.43,13
+        run: docker run --rm -v "c:\Users\as157\OneDrive\Desktop\gsoc2028\output:/output" ghcr.io/openzim/zim-tools zimcheck /output/tests_en_maps.zim
 
       - name: archive ZIM
         uses: actions/upload-artifact@v6
